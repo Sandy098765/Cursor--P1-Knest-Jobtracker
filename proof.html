@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proof - Job Notification Tracker</title>
+  <link rel="stylesheet" href="design-system/main.css">
+  <style>
+    .app-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--card-bg);
+      border-bottom: var(--border-width) solid var(--border-color);
+    }
+    
+    .app-nav a {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      transition: opacity var(--transition-base);
+      padding: var(--space-xs) 0;
+    }
+    
+    .app-nav a:hover {
+      opacity: 0.7;
+    }
+    
+    .app-nav a.active {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+    
+    .page-content {
+      padding: var(--space-xl) var(--space-md);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .proof-header {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .proof-header h1 {
+      margin-bottom: var(--space-sm);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="app-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="saved.html">Saved</a>
+    <a href="digest.html">Digest</a>
+    <a href="settings.html">Settings</a>
+    <a href="proof.html" class="active">Proof</a>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <div class="proof-header">
+      <h1>Artifact Collection</h1>
+      <p>Placeholder for artifact collection and proof documentation.</p>
+    </div>
+
+    <div class="card">
+      <p>Proof artifacts will be collected here.</p>
+    </div>
+  </div>
+</body>
+</html>

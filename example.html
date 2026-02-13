@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KodNest Premium Build System - Example</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-left">Project Name</div>
+    <div class="top-bar-center">Step 2 / 5</div>
+    <div class="top-bar-right">
+      <span class="badge badge-in-progress">In Progress</span>
+    </div>
+  </header>
+
+  <!-- Context Header -->
+  <section class="context-header">
+    <div class="container">
+      <h1>Build Your Component</h1>
+      <p>Create a reusable component that follows our design system principles.</p>
+    </div>
+  </section>
+
+  <!-- Primary Workspace + Secondary Panel -->
+  <div class="workspace">
+    <div class="container">
+      <div class="workspace-container">
+        <!-- Primary Workspace (70%) -->
+        <main class="workspace-primary">
+        <div class="content-section">
+          <div class="card">
+            <h3>Component Builder</h3>
+            <p style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+              Use the form below to configure your component.
+            </p>
+            
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div>
+                <label style="display: block; margin-bottom: var(--space-xs); font-family: var(--font-sans); font-size: var(--font-size-body);">
+                  Component Name
+                </label>
+                <input type="text" class="input" placeholder="e.g., UserProfile">
+              </div>
+              
+              <div>
+                <label style="display: block; margin-bottom: var(--space-xs); font-family: var(--font-sans); font-size: var(--font-size-body);">
+                  Description
+                </label>
+                <textarea class="input" placeholder="Describe what this component does"></textarea>
+              </div>
+              
+              <div>
+                <button class="btn btn-primary">Build Component</button>
+                <button class="btn btn-secondary" style="margin-left: var(--space-sm);">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Secondary Panel (30%) -->
+      <aside class="workspace-secondary">
+        <div class="secondary-panel">
+          <div class="card">
+            <h4 style="margin-bottom: var(--space-sm);">Step Explanation</h4>
+            <p class="step-explanation">
+              Define your component's name and purpose. This will be used to generate the component structure.
+            </p>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-bottom: var(--space-sm);">Copyable Prompt</h4>
+            <div class="copyable-box">
+Create a React component called UserProfile that displays user information including name, email, and avatar.
+            </div>
+            <div class="secondary-actions" style="margin-top: var(--space-sm);">
+              <button class="btn btn-secondary">Copy</button>
+              <button class="btn btn-secondary">Build in Lovable</button>
+              <button class="btn btn-secondary">It Worked</button>
+              <button class="btn btn-secondary">Error</button>
+              <button class="btn btn-secondary">Add Screenshot</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof Footer -->
+  <footer class="proof-footer">
+    <div class="proof-footer-content">
+      <div class="proof-checklist">
+        <label class="proof-item">
+          <input type="checkbox">
+          <span class="proof-item-label">UI Built</span>
+        </label>
+        <label class="proof-item">
+          <input type="checkbox">
+          <span class="proof-item-label">Logic Working</span>
+        </label>
+        <label class="proof-item">
+          <input type="checkbox">
+          <span class="proof-item-label">Test Passed</span>
+        </label>
+        <label class="proof-item">
+          <input type="checkbox">
+          <span class="proof-item-label">Deployed</span>
+        </label>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

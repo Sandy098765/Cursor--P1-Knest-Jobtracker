@@ -1,0 +1,66 @@
+/* KodNest Premium Build System - Design Tokens */
+
+:root {
+  /* Colors */
+  --color-background: #F7F6F3;
+  --color-text-primary: #111111;
+  --color-accent: #8B0000;
+  --color-success: #4A6741;
+  --color-warning: #B8860B;
+  
+  /* Typography */
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  
+  --font-size-heading-xl: 3rem;
+  --font-size-heading-lg: 2.25rem;
+  --font-size-heading-md: 1.75rem;
+  --font-size-heading-sm: 1.5rem;
+  --font-size-body: 1rem;
+  --font-size-body-lg: 1.125rem;
+  
+  --line-height-heading: 1.2;
+  --line-height-body: 1.7;
+  --line-height-body-relaxed: 1.8;
+  
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-body: 0;
+  
+  /* Spacing Scale */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  
+  /* Layout */
+  --layout-max-width-text: 720px;
+  --layout-workspace-primary: 70%;
+  --layout-workspace-secondary: 30%;
+  
+  /* Borders */
+  --border-radius: 4px;
+  --border-width: 1px;
+  --border-color: rgba(17, 17, 17, 0.12);
+  
+  /* Transitions */
+  --transition-base: 175ms ease-in-out;
+  
+  /* Shadows - minimal, only when necessary */
+  --shadow-none: none;
+  
+  /* Component Specific */
+  --button-primary-bg: var(--color-accent);
+  --button-primary-text: #FFFFFF;
+  --button-secondary-bg: transparent;
+  --button-secondary-text: var(--color-text-primary);
+  --button-secondary-border: var(--border-color);
+  
+  --input-border: var(--border-color);
+  --input-border-focus: var(--color-accent);
+  --input-bg: #FFFFFF;
+  
+  --card-border: var(--border-color);
+  --card-bg: #FFFFFF;
+  --card-padding: var(--space-md);
+}

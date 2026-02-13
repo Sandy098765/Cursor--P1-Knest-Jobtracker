@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved - Job Notification Tracker</title>
+  <link rel="stylesheet" href="design-system/main.css">
+  <script src="data/jobs.js"></script>
+  <style>
+    .app-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--card-bg);
+      border-bottom: var(--border-width) solid var(--border-color);
+    }
+    
+    .app-nav a {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      transition: opacity var(--transition-base);
+      padding: var(--space-xs) 0;
+    }
+    
+    .app-nav a:hover {
+      opacity: 0.7;
+    }
+    
+    .app-nav a.active {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+    
+    .page-content {
+      padding: var(--space-xl) var(--space-md);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: var(--space-md);
+    }
+    
+    .job-card {
+      background-color: var(--card-bg);
+      border: var(--border-width) solid var(--card-border);
+      border-radius: var(--border-radius);
+      padding: var(--space-md);
+      transition: border-color var(--transition-base);
+    }
+    
+    .job-card:hover {
+      border-color: var(--color-accent);
+    }
+    
+    .job-header {
+      margin-bottom: var(--space-sm);
+    }
+    
+    .job-title {
+      font-family: var(--font-serif);
+      font-size: var(--font-size-heading-sm);
+      margin-bottom: var(--space-xs);
+      color: var(--color-text-primary);
+    }
+    
+    .job-company {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      opacity: 0.8;
+      margin-bottom: var(--space-sm);
+    }
+    
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      opacity: 0.7;
+    }
+    
+    .job-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    
+    .job-salary {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      font-weight: 500;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-width) solid var(--border-color);
+      gap: var(--space-md);
+    }
+
+    .job-status-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--border-radius);
+      border: var(--border-width) solid var(--border-color);
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+      white-space: nowrap;
+    }
+
+    .status-not-applied {
+      opacity: 0.7;
+    }
+
+    .status-applied {
+      border-color: #1E5AA8;
+      background-color: #1E5AA8;
+      color: #FFFFFF;
+    }
+
+    .status-rejected {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+    }
+
+    .status-selected {
+      border-color: var(--color-success);
+      background-color: var(--color-success);
+      color: #FFFFFF;
+    }
+
+    .status-select {
+      max-width: 160px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      font-size: 0.875rem;
+    }
+    
+    .job-actions {
+      display: flex;
+      gap: var(--space-xs);
+      margin-left: auto;
+    }
+    
+    .job-actions .btn {
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(17, 17, 17, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background-color: var(--card-bg);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: var(--space-lg);
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      width: 100%;
+    }
+    
+    .modal-header {
+      margin-bottom: var(--space-md);
+    }
+    
+    .modal-header h2 {
+      font-family: var(--font-serif);
+      font-size: var(--font-size-heading-md);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .modal-header .job-company {
+      margin-bottom: var(--space-sm);
+    }
+    
+    .modal-body {
+      margin-bottom: var(--space-md);
+    }
+    
+    .modal-body h3 {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+    
+    .modal-body p {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      line-height: var(--line-height-body-relaxed);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    
+    .skill-tag {
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--color-background);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+    }
+    
+    .modal-footer {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-width) solid var(--border-color);
+    }
+    
+    .page-header {
+      margin-bottom: var(--space-lg);
+    }
+    
+    .page-header h1 {
+      margin-bottom: var(--space-xs);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="app-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="saved.html" class="active">Saved</a>
+    <a href="digest.html">Digest</a>
+    <a href="settings.html">Settings</a>
+    <a href="proof.html">Proof</a>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <div class="page-header">
+      <h1>Saved Jobs</h1>
+      <p>Your saved job listings for easy access.</p>
+    </div>
+
+    <div class="jobs-grid" id="jobs-grid">
+      <!-- Jobs will be rendered here -->
+    </div>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div class="modal" id="job-modal">
+    <div class="modal-content">
+      <div class="modal-header" id="modal-header">
+        <!-- Content will be inserted here -->
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Content will be inserted here -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+        <button class="btn btn-secondary" onclick="removeJobFromSaved()">Remove</button>
+        <button class="btn btn-primary" id="modal-apply-btn" onclick="applyJobFromModal()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentModalJobId = null;
+    const STATUS_KEY = 'jobTrackerStatus';
+    const STATUS_META_KEY = 'jobTrackerStatusMeta';
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      renderSavedJobs();
+    });
+
+    function getSavedJobs() {
+      const saved = localStorage.getItem('savedJobs');
+      return saved ? JSON.parse(saved) : [];
+    }
+
+    function renderSavedJobs() {
+      const savedJobIds = getSavedJobs();
+      const savedJobs = jobs.filter(job => savedJobIds.includes(job.id));
+      const grid = document.getElementById('jobs-grid');
+
+      if (savedJobs.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><h3>No saved jobs yet.</h3><p>Jobs you save will appear here for easy access.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = savedJobs.map(job => {
+        const status = getJobStatus(job.id);
+        return `
+        <div class="job-card">
+          <div class="job-header">
+            <h3 class="job-title">${job.title}</h3>
+            <div class="job-company">${job.company}</div>
+          </div>
+          <div class="job-meta">
+            <span class="job-meta-item">📍 ${job.location}</span>
+            <span class="job-meta-item">💼 ${job.mode}</span>
+            <span class="job-meta-item">👤 ${job.experience}</span>
+            <span class="job-meta-item">📅 ${formatPostedDays(job.postedDaysAgo)}</span>
+          </div>
+          <div class="job-salary">${job.salaryRange}</div>
+          <div class="job-footer">
+            <div class="job-status-group">
+              <span class="status-badge ${getStatusClass(status)}">${status}</span>
+              <select class="input status-select" onchange="setJobStatus(${job.id}, this.value)">
+                <option value="Not Applied"${status === 'Not Applied' ? ' selected' : ''}>Not Applied</option>
+                <option value="Applied"${status === 'Applied' ? ' selected' : ''}>Applied</option>
+                <option value="Rejected"${status === 'Rejected' ? ' selected' : ''}>Rejected</option>
+                <option value="Selected"${status === 'Selected' ? ' selected' : ''}>Selected</option>
+              </select>
+            </div>
+            <span class="badge badge-${getSourceClass(job.source)}">${job.source}</span>
+            <div class="job-actions">
+              <button class="btn btn-secondary" onclick="viewJob(${job.id})">View</button>
+              <button class="btn btn-secondary" onclick="removeJob(${job.id})">Remove</button>
+              <button class="btn btn-primary" onclick="applyJob(${job.id})">Apply</button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function formatPostedDays(days) {
+      if (days === 0) return 'Today';
+      if (days === 1) return '1 day ago';
+      return `${days} days ago`;
+    }
+
+    function getSourceClass(source) {
+      const classes = {
+        'LinkedIn': 'in-progress',
+        'Naukri': 'success',
+        'Indeed': 'warning'
+      };
+      return classes[source] || '';
+    }
+
+    function getStatusMap() {
+      const stored = localStorage.getItem(STATUS_KEY);
+      return stored ? JSON.parse(stored) : {};
+    }
+
+    function getStatusMetaMap() {
+      const stored = localStorage.getItem(STATUS_META_KEY);
+      return stored ? JSON.parse(stored) : {};
+    }
+
+    function getJobStatus(jobId) {
+      const map = getStatusMap();
+      return map[jobId] || 'Not Applied';
+    }
+
+    function setJobStatus(jobId, status) {
+      const map = getStatusMap();
+      const metaMap = getStatusMetaMap();
+      map[jobId] = status;
+      metaMap[jobId] = { status, changedAt: new Date().toISOString() };
+      localStorage.setItem(STATUS_KEY, JSON.stringify(map));
+      localStorage.setItem(STATUS_META_KEY, JSON.stringify(metaMap));
+      renderSavedJobs();
+    }
+
+    function getStatusClass(status) {
+      switch (status) {
+        case 'Applied':
+          return 'status-applied';
+        case 'Rejected':
+          return 'status-rejected';
+        case 'Selected':
+          return 'status-selected';
+        default:
+          return 'status-not-applied';
+      }
+    }
+
+    function viewJob(jobId) {
+      const job = jobs.find(j => j.id === jobId);
+      if (!job) return;
+
+      currentModalJobId = jobId;
+      
+      const header = document.getElementById('modal-header');
+      const body = document.getElementById('modal-body');
+      
+      header.innerHTML = `
+        <h2>${job.title}</h2>
+        <div class="job-company">${job.company}</div>
+        <div class="job-meta">
+          <span class="job-meta-item">📍 ${job.location}</span>
+          <span class="job-meta-item">💼 ${job.mode}</span>
+          <span class="job-meta-item">👤 ${job.experience}</span>
+          <span class="job-meta-item">📅 ${formatPostedDays(job.postedDaysAgo)}</span>
+          <span class="badge badge-${getSourceClass(job.source)}">${job.source}</span>
+        </div>
+        <div class="job-salary">${job.salaryRange}</div>
+      `;
+
+      body.innerHTML = `
+        <h3>Description</h3>
+        <p>${job.description}</p>
+        <h3>Required Skills</h3>
+        <div class="skills-list">
+          ${job.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('job-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('job-modal').classList.remove('active');
+      currentModalJobId = null;
+    }
+
+    function removeJob(jobId) {
+      const savedJobs = getSavedJobs();
+      const updated = savedJobs.filter(id => id !== jobId);
+      localStorage.setItem('savedJobs', JSON.stringify(updated));
+      renderSavedJobs();
+    }
+
+    function removeJobFromSaved() {
+      if (currentModalJobId) {
+        removeJob(currentModalJobId);
+        closeModal();
+      }
+    }
+
+    function applyJob(jobId) {
+      const job = jobs.find(j => j.id === jobId);
+      if (job && job.applyUrl) {
+        window.open(job.applyUrl, '_blank');
+      }
+    }
+
+    function applyJobFromModal() {
+      if (currentModalJobId) {
+        applyJob(currentModalJobId);
+      }
+    }
+
+    // Close modal on outside click
+    document.getElementById('job-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

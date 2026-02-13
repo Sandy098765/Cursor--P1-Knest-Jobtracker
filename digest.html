@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digest - Job Notification Tracker</title>
+  <link rel="stylesheet" href="design-system/main.css">
+  <script src="data/jobs.js"></script>
+  <style>
+    .app-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--card-bg);
+      border-bottom: var(--border-width) solid var(--border-color);
+    }
+    
+    .app-nav a {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      transition: opacity var(--transition-base);
+      padding: var(--space-xs) 0;
+    }
+    
+    .app-nav a:hover {
+      opacity: 0.7;
+    }
+    
+    .app-nav a.active {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+    
+    .page-content {
+      padding: var(--space-xl) var(--space-md);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .digest-shell {
+      display: flex;
+      justify-content: center;
+    }
+
+    .digest-card {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--card-bg);
+      border-radius: var(--border-radius);
+      border: var(--border-width) solid var(--border-color);
+      padding: var(--space-lg);
+    }
+
+    .digest-header {
+      margin-bottom: var(--space-md);
+    }
+
+    .digest-header h1 {
+      margin-bottom: var(--space-xs);
+    }
+
+    .digest-header p {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      opacity: 0.7;
+    }
+
+    .digest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .digest-actions .btn {
+      flex-shrink: 0;
+    }
+
+    .digest-message {
+      margin-bottom: var(--space-md);
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      opacity: 0.8;
+    }
+
+    .digest-list {
+      border-top: var(--border-width) solid var(--border-color);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .digest-item {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-width) solid var(--border-color);
+    }
+
+    .digest-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .digest-item-title {
+      font-family: var(--font-serif);
+      font-size: var(--font-size-heading-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .digest-item-company {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      opacity: 0.8;
+      margin-bottom: var(--space-xs);
+    }
+
+    .digest-item-meta {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      opacity: 0.8;
+      margin-bottom: var(--space-sm);
+    }
+
+    .digest-item-meta span {
+      margin-right: var(--space-sm);
+    }
+
+    .digest-item-score {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .digest-footer {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-width) solid var(--border-color);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      opacity: 0.8;
+    }
+
+    .digest-note {
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+
+    .status-updates {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-width) solid var(--border-color);
+    }
+
+    .status-updates h2 {
+      margin-bottom: var(--space-sm);
+      font-size: var(--font-size-heading-sm);
+    }
+
+    .status-updates-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="app-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="saved.html">Saved</a>
+    <a href="digest.html" class="active">Digest</a>
+    <a href="settings.html">Settings</a>
+    <a href="proof.html">Proof</a>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <div class="digest-shell">
+      <div class="digest-card">
+        <div class="digest-header">
+          <h1>Top 10 Jobs For You — 9AM Digest</h1>
+          <p id="digest-date"></p>
+        </div>
+
+        <div class="digest-actions">
+          <button class="btn btn-primary" id="generate-digest-btn">Generate Today's 9AM Digest (Simulated)</button>
+          <button class="btn btn-secondary" id="copy-digest-btn" disabled>Copy Digest to Clipboard</button>
+          <button class="btn btn-secondary" id="email-digest-btn" disabled>Create Email Draft</button>
+        </div>
+
+        <div class="digest-message" id="digest-message">
+          Your daily job digest will appear here once generated.
+        </div>
+
+        <div class="digest-list" id="digest-list">
+          <!-- Digest items will be rendered here -->
+        </div>
+
+        <div class="status-updates">
+          <h2>Recent Status Updates</h2>
+          <div class="status-updates-list" id="status-updates-list">
+            <!-- Status updates will be rendered here -->
+          </div>
+        </div>
+
+        <div class="digest-footer">
+          <div>This digest was generated based on your preferences.</div>
+          <div class="digest-note">Demo Mode: Daily 9AM trigger simulated manually.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DIGEST_KEY_PREFIX = 'jobTrackerDigest_';
+    const STATUS_META_KEY = 'jobTrackerStatusMeta';
+    let preferences = null;
+    let jobsWithScores = [];
+    let currentDigest = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('digest-date').textContent = formatDisplayDate(new Date());
+
+      loadPreferences();
+      calculateMatchScores();
+      attachEventHandlers();
+
+      if (!preferences) {
+        showBlockingMessage();
+      } else {
+        const existing = loadExistingDigest();
+        if (existing && existing.length > 0) {
+          currentDigest = existing;
+          enableDigestActions();
+          renderDigest();
+          setMessage('Loaded today\'s saved digest.');
+        } else {
+          setMessage('Generate today\'s 9AM digest to see your top matches.');
+        }
+
+        renderStatusUpdates();
+      }
+    });
+
+    function attachEventHandlers() {
+      document.getElementById('generate-digest-btn').addEventListener('click', handleGenerateClick);
+      document.getElementById('copy-digest-btn').addEventListener('click', copyDigestToClipboard);
+      document.getElementById('email-digest-btn').addEventListener('click', createEmailDraft);
+    }
+
+    function loadPreferences() {
+      const saved = localStorage.getItem('jobTrackerPreferences');
+      if (!saved) return;
+      try {
+        preferences = JSON.parse(saved);
+      } catch (e) {
+        console.error('Error loading preferences:', e);
+        preferences = null;
+      }
+    }
+
+    function calculateMatchScores() {
+      if (!preferences) {
+        jobsWithScores = jobs.map(job => ({ ...job, matchScore: 0 }));
+        return;
+      }
+
+      jobsWithScores = jobs.map(job => {
+        let score = 0;
+
+        // +25 if any roleKeyword appears in job.title (case-insensitive)
+        if (preferences.roleKeywords && preferences.roleKeywords.length > 0) {
+          const titleLower = job.title.toLowerCase();
+          const hasKeywordInTitle = preferences.roleKeywords.some(keyword =>
+            titleLower.includes(keyword.toLowerCase())
+          );
+          if (hasKeywordInTitle) score += 25;
+        }
+
+        // +15 if any roleKeyword appears in job.description
+        if (preferences.roleKeywords && preferences.roleKeywords.length > 0) {
+          const descLower = job.description.toLowerCase();
+          const hasKeywordInDesc = preferences.roleKeywords.some(keyword =>
+            descLower.includes(keyword.toLowerCase())
+          );
+          if (hasKeywordInDesc) score += 15;
+        }
+
+        // +15 if job.location matches preferredLocations
+        if (preferences.preferredLocations && preferences.preferredLocations.length > 0) {
+          if (preferences.preferredLocations.includes(job.location)) {
+            score += 15;
+          }
+        }
+
+        // +10 if job.mode matches preferredMode
+        if (preferences.preferredMode && preferences.preferredMode.length > 0) {
+          if (preferences.preferredMode.includes(job.mode)) {
+            score += 10;
+          }
+        }
+
+        // +10 if job.experience matches experienceLevel
+        if (preferences.experienceLevel && preferences.experienceLevel === job.experience) {
+          score += 10;
+        }
+
+        // +15 if overlap between job.skills and user.skills (any match)
+        if (preferences.skills && preferences.skills.length > 0 && job.skills) {
+          const jobSkillsLower = job.skills.map(s => s.toLowerCase());
+          const hasSkillMatch = preferences.skills.some(skill =>
+            jobSkillsLower.includes(skill.toLowerCase())
+          );
+          if (hasSkillMatch) score += 15;
+        }
+
+        // +5 if postedDaysAgo <= 2
+        if (job.postedDaysAgo <= 2) {
+          score += 5;
+        }
+
+        // +5 if source is LinkedIn
+        if (job.source === 'LinkedIn') {
+          score += 5;
+        }
+
+        // Cap score at 100
+        score = Math.min(score, 100);
+
+        return { ...job, matchScore: score };
+      });
+    }
+
+    function handleGenerateClick() {
+      if (!preferences) {
+        showBlockingMessage();
+        return;
+      }
+
+      const existing = loadExistingDigest();
+      if (existing) {
+        currentDigest = existing;
+        enableDigestActions();
+        renderDigest();
+        setMessage('Loaded today\'s saved digest.');
+        return;
+      }
+
+      const threshold = preferences.minMatchScore !== undefined ? preferences.minMatchScore : 40;
+      const candidates = jobsWithScores.filter(job => job.matchScore >= threshold);
+
+      if (candidates.length === 0) {
+        currentDigest = [];
+        saveTodayDigest();
+        renderNoMatches();
+        return;
+      }
+
+      const sorted = [...candidates].sort((a, b) => {
+        if (b.matchScore !== a.matchScore) {
+          return b.matchScore - a.matchScore;
+        }
+        return a.postedDaysAgo - b.postedDaysAgo;
+      });
+
+      currentDigest = sorted.slice(0, 10);
+      saveTodayDigest();
+      enableDigestActions();
+      renderDigest();
+      setMessage('Today\'s 9AM digest has been generated.');
+    }
+
+    function showBlockingMessage() {
+      setMessage('Set preferences to generate a personalized digest.');
+      document.getElementById('digest-list').innerHTML = '';
+      document.getElementById('generate-digest-btn').disabled = true;
+      document.getElementById('copy-digest-btn').disabled = true;
+      document.getElementById('email-digest-btn').disabled = true;
+    }
+
+    function renderNoMatches() {
+      const list = document.getElementById('digest-list');
+      list.innerHTML = '<div class="digest-item"><div class="digest-item-meta">No matching roles today. Check again tomorrow.</div></div>';
+      setMessage('');
+      document.getElementById('copy-digest-btn').disabled = true;
+      document.getElementById('email-digest-btn').disabled = true;
+    }
+
+    function renderDigest() {
+      const list = document.getElementById('digest-list');
+      if (!currentDigest || currentDigest.length === 0) {
+        renderNoMatches();
+        return;
+      }
+
+      list.innerHTML = currentDigest.map((job, index) => `
+        <div class="digest-item">
+          <div class="digest-item-title">${index + 1}. ${job.title}</div>
+          <div class="digest-item-company">${job.company}</div>
+          <div class="digest-item-meta">
+            <span>📍 ${job.location}</span>
+            <span>👤 ${job.experience}</span>
+          </div>
+          <div class="digest-item-score">Match Score: ${job.matchScore}</div>
+          <button class="btn btn-primary" onclick="window.open('${job.applyUrl}', '_blank')">Apply</button>
+        </div>
+      `).join('');
+    }
+
+    function enableDigestActions() {
+      document.getElementById('copy-digest-btn').disabled = false;
+      document.getElementById('email-digest-btn').disabled = false;
+    }
+
+    function setMessage(message) {
+      const el = document.getElementById('digest-message');
+      el.textContent = message;
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return DIGEST_KEY_PREFIX + year + '-' + month + '-' + day;
+    }
+
+    function saveTodayDigest() {
+      const key = getTodayKey();
+      localStorage.setItem(key, JSON.stringify(currentDigest || []));
+    }
+
+    function loadExistingDigest() {
+      const key = getTodayKey();
+      const stored = localStorage.getItem(key);
+      if (!stored) return null;
+      try {
+        return JSON.parse(stored);
+      } catch (e) {
+        console.error('Error loading digest:', e);
+        return null;
+      }
+    }
+
+    function formatDisplayDate(date) {
+      return date.toLocaleDateString(undefined, {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    function buildDigestText() {
+      const lines = [];
+      lines.push('Top 10 Jobs For You — 9AM Digest');
+      lines.push(formatDisplayDate(new Date()));
+      lines.push('');
+
+      if (!currentDigest || currentDigest.length === 0) {
+        lines.push('No matching roles today. Check again tomorrow.');
+      } else {
+        currentDigest.forEach((job, index) => {
+          lines.push(`${index + 1}. ${job.title} — ${job.company}`);
+          lines.push(`   Location: ${job.location} | Experience: ${job.experience} | Match Score: ${job.matchScore}`);
+          lines.push(`   Apply: ${job.applyUrl}`);
+          lines.push('');
+        });
+      }
+
+      lines.push('This digest was generated based on your preferences.');
+      lines.push('Demo Mode: Daily 9AM trigger simulated manually.');
+
+      return lines.join('\\n');
+    }
+
+    function renderStatusUpdates() {
+      const container = document.getElementById('status-updates-list');
+      const stored = localStorage.getItem(STATUS_META_KEY);
+      if (!stored) {
+        container.textContent = 'No recent status updates.';
+        return;
+      }
+      let meta;
+      try {
+        meta = JSON.parse(stored);
+      } catch (e) {
+        console.error('Error parsing status meta:', e);
+        container.textContent = 'No recent status updates.';
+        return;
+      }
+      const entries = Object.entries(meta)
+        .map(([jobId, value]) => {
+          const job = jobs.find(j => j.id === Number(jobId));
+          if (!job || !value || !value.changedAt) return null;
+          return {
+            job,
+            status: value.status || 'Not Applied',
+            changedAt: new Date(value.changedAt)
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.changedAt - a.changedAt)
+        .slice(0, 10);
+
+      if (entries.length === 0) {
+        container.textContent = 'No recent status updates.';
+        return;
+      }
+
+      container.innerHTML = entries.map(entry => {
+        const dateStr = entry.changedAt.toLocaleDateString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+        return `<div>${entry.job.title} — ${entry.job.company} · ${entry.status} · ${dateStr}</div>`;
+      }).join('');
+    }
+
+    async function copyDigestToClipboard() {
+      if (!currentDigest) return;
+      const text = buildDigestText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+        setMessage('Digest copied to clipboard.');
+      } catch (e) {
+        console.error('Copy failed:', e);
+        setMessage('Unable to copy digest. Please try again.');
+      }
+    }
+
+    function createEmailDraft() {
+      if (!currentDigest) return;
+      const subject = 'My 9AM Job Digest';
+      const body = buildDigestText();
+      const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    }
+  </script>
+</body>
+</html>

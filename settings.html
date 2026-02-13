@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Job Notification Tracker</title>
+  <link rel="stylesheet" href="design-system/main.css">
+  <script src="data/jobs.js"></script>
+  <style>
+    .app-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--card-bg);
+      border-bottom: var(--border-width) solid var(--border-color);
+    }
+    
+    .app-nav a {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      transition: opacity var(--transition-base);
+      padding: var(--space-xs) 0;
+    }
+    
+    .app-nav a:hover {
+      opacity: 0.7;
+    }
+    
+    .app-nav a.active {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+    
+    .page-content {
+      padding: var(--space-xl) var(--space-md);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .settings-header {
+      margin-bottom: var(--space-xl);
+    }
+    
+    .settings-header h1 {
+      margin-bottom: var(--space-sm);
+    }
+    
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    
+    .form-group label {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+    }
+    
+    .form-group .help-text {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      opacity: 0.6;
+      margin-top: calc(var(--space-xs) * -1);
+    }
+    
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--color-accent);
+    }
+    
+    .checkbox-item label {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    
+    .multi-select {
+      min-height: 120px;
+      padding: var(--space-sm);
+    }
+    
+    .multi-select option {
+      padding: var(--space-xs);
+    }
+    
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    
+    .slider {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border-color);
+      outline: none;
+      -webkit-appearance: none;
+    }
+    
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      cursor: pointer;
+    }
+    
+    .slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      cursor: pointer;
+      border: none;
+    }
+    
+    .slider-value {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-body);
+      font-weight: 500;
+      color: var(--color-accent);
+      min-width: 40px;
+      text-align: right;
+    }
+    
+    .form-actions {
+      margin-top: var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="app-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="saved.html">Saved</a>
+    <a href="digest.html">Digest</a>
+    <a href="settings.html" class="active">Settings</a>
+    <a href="proof.html">Proof</a>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="page-content">
+    <div class="settings-header">
+      <h1>Job Preferences</h1>
+      <p>Configure your job search criteria to receive precision-matched notifications.</p>
+    </div>
+
+    <div class="card">
+      <form class="settings-form" id="preferences-form">
+        <div class="form-group">
+          <label for="role-keywords">Role Keywords</label>
+          <input type="text" id="role-keywords" class="input" placeholder="e.g., React Developer, Backend Engineer, Full Stack">
+          <span class="help-text">Comma-separated keywords that appear in job titles</span>
+        </div>
+
+        <div class="form-group">
+          <label for="preferred-locations">Preferred Locations</label>
+          <select id="preferred-locations" class="input multi-select" multiple>
+            <!-- Options will be populated by JavaScript -->
+          </select>
+          <span class="help-text">Hold Ctrl/Cmd to select multiple locations</span>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Mode</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="mode-remote" value="Remote">
+              <label for="mode-remote">Remote</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="mode-hybrid" value="Hybrid">
+              <label for="mode-hybrid">Hybrid</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="mode-onsite" value="Onsite">
+              <label for="mode-onsite">Onsite</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="experience-level">Experience Level</label>
+          <select id="experience-level" class="input">
+            <option value="">Any</option>
+            <option value="Fresher">Fresher</option>
+            <option value="0-1">0-1 years</option>
+            <option value="1-3">1-3 years</option>
+            <option value="3-5">3-5 years</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="skills">Skills</label>
+          <input type="text" id="skills" class="input" placeholder="e.g., React, Node.js, Python, Java">
+          <span class="help-text">Comma-separated skills you want to match</span>
+        </div>
+
+        <div class="form-group">
+          <label>Minimum Match Score</label>
+          <div class="slider-group">
+            <div class="slider-container">
+              <input type="range" id="min-match-score" class="slider" min="0" max="100" value="40">
+              <span class="slider-value" id="slider-value">40</span>
+            </div>
+            <span class="help-text">Only show jobs with match score above this threshold</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Preferences</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Populate locations dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+      const locationsSelect = document.getElementById('preferred-locations');
+      const locations = [...new Set(jobs.map(job => job.location))].sort();
+      
+      locations.forEach(location => {
+        const option = document.createElement('option');
+        option.value = location;
+        option.textContent = location;
+        locationsSelect.appendChild(option);
+      });
+
+      // Load saved preferences
+      loadPreferences();
+
+      // Update slider value display
+      const slider = document.getElementById('min-match-score');
+      const sliderValue = document.getElementById('slider-value');
+      slider.addEventListener('input', function() {
+        sliderValue.textContent = this.value;
+      });
+
+      // Handle form submission
+      document.getElementById('preferences-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        savePreferences();
+      });
+    });
+
+    function loadPreferences() {
+      const saved = localStorage.getItem('jobTrackerPreferences');
+      if (!saved) return;
+
+      try {
+        const prefs = JSON.parse(saved);
+        
+        // Role keywords
+        if (prefs.roleKeywords) {
+          document.getElementById('role-keywords').value = prefs.roleKeywords.join(', ');
+        }
+
+        // Preferred locations
+        if (prefs.preferredLocations && Array.isArray(prefs.preferredLocations)) {
+          const locationsSelect = document.getElementById('preferred-locations');
+          Array.from(locationsSelect.options).forEach(option => {
+            option.selected = prefs.preferredLocations.includes(option.value);
+          });
+        }
+
+        // Preferred mode
+        if (prefs.preferredMode && Array.isArray(prefs.preferredMode)) {
+          prefs.preferredMode.forEach(mode => {
+            const checkbox = document.getElementById(`mode-${mode.toLowerCase()}`);
+            if (checkbox) checkbox.checked = true;
+          });
+        }
+
+        // Experience level
+        if (prefs.experienceLevel) {
+          document.getElementById('experience-level').value = prefs.experienceLevel;
+        }
+
+        // Skills
+        if (prefs.skills) {
+          document.getElementById('skills').value = prefs.skills.join(', ');
+        }
+
+        // Min match score
+        if (prefs.minMatchScore !== undefined) {
+          const slider = document.getElementById('min-match-score');
+          slider.value = prefs.minMatchScore;
+          document.getElementById('slider-value').textContent = prefs.minMatchScore;
+        }
+      } catch (e) {
+        console.error('Error loading preferences:', e);
+      }
+    }
+
+    function savePreferences() {
+      const roleKeywords = document.getElementById('role-keywords').value
+        .split(',')
+        .map(k => k.trim())
+        .filter(k => k.length > 0);
+
+      const locationsSelect = document.getElementById('preferred-locations');
+      const preferredLocations = Array.from(locationsSelect.selectedOptions).map(opt => opt.value);
+
+      const preferredMode = [];
+      if (document.getElementById('mode-remote').checked) preferredMode.push('Remote');
+      if (document.getElementById('mode-hybrid').checked) preferredMode.push('Hybrid');
+      if (document.getElementById('mode-onsite').checked) preferredMode.push('Onsite');
+
+      const experienceLevel = document.getElementById('experience-level').value;
+
+      const skills = document.getElementById('skills').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+
+      const minMatchScore = parseInt(document.getElementById('min-match-score').value);
+
+      const preferences = {
+        roleKeywords,
+        preferredLocations,
+        preferredMode,
+        experienceLevel,
+        skills,
+        minMatchScore
+      };
+
+      localStorage.setItem('jobTrackerPreferences', JSON.stringify(preferences));
+      alert('Preferences saved successfully!');
+    }
+
+    function resetForm() {
+      if (confirm('Reset all preferences to default?')) {
+        localStorage.removeItem('jobTrackerPreferences');
+        document.getElementById('preferences-form').reset();
+        document.getElementById('slider-value').textContent = '40';
+        document.getElementById('min-match-score').value = 40;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* KodNest Premium Build System - Main Stylesheet */
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+
+/* Global Styles */
+body {
+  padding-bottom: 120px; /* Space for fixed proof footer */
+}
+
+/* Empty States */
+.empty-state {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+.empty-state h3 {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-serif);
+}
+
+.empty-state p {
+  margin: 0 auto var(--space-md);
+  opacity: 0.7;
+}
+
+/* Error States */
+.error-state {
+  padding: var(--space-md);
+  background-color: var(--card-bg);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--color-accent);
+}
+
+.error-state h4 {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.error-state p {
+  margin: 0;
+  font-size: 0.9375rem;
+  opacity: 0.8;
+}
+
+.error-state .error-action {
+  margin-top: var(--space-sm);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+/* Ensure consistent spacing in content areas */
+.content-section {
+  margin-bottom: var(--space-lg);
+}
+
+.content-section:last-child {
+  margin-bottom: 0;
+}

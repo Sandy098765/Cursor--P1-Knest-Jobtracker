@@ -1,0 +1,173 @@
+/* KodNest Premium Build System - Layout */
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-md);
+  background-color: var(--card-bg);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.top-bar-left {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-heading-sm);
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.top-bar-center {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Context Header */
+.context-header {
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  background-color: var(--color-background);
+}
+
+.context-header h1 {
+  margin-bottom: var(--space-sm);
+}
+
+.context-header p {
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-primary);
+  opacity: 0.8;
+}
+
+/* Primary Workspace + Secondary Panel */
+.workspace {
+  padding: 0 var(--space-md) var(--space-lg);
+}
+
+.workspace-container {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.workspace-primary {
+  flex: 0 0 var(--layout-workspace-primary);
+}
+
+.workspace-secondary {
+  flex: 0 0 var(--layout-workspace-secondary);
+  position: sticky;
+  top: var(--space-md);
+}
+
+/* Secondary Panel Components */
+.secondary-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.step-explanation {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body-relaxed);
+  color: var(--color-text-primary);
+}
+
+.secondary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.secondary-actions .btn {
+  width: 100%;
+}
+
+/* Proof Footer */
+.proof-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-md);
+  background-color: var(--card-bg);
+  border-top: var(--border-width) solid var(--border-color);
+  z-index: 100;
+}
+
+.proof-footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.proof-checklist {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.proof-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.proof-item-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+/* Spacing Utilities */
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .workspace {
+    flex-direction: column;
+  }
+  
+  .workspace-primary,
+  .workspace-secondary {
+    flex: 1 1 100%;
+  }
+  
+  .workspace-secondary {
+    position: static;
+  }
+}
